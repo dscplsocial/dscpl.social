@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join your group · dscpl.s</title>
+<meta name="description" content="Join your youth group on dscpl.s.">
+<meta name="theme-color" content="#DAE3E9">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Join your group · dscpl.s">
+<meta property="og:description" content="Join your youth group on dscpl.s.">
+<meta property="og:image" content="https://dscpl.social/img/icon-512.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">dscpl.s</a><nav class="main" aria-label="Main"><a href="/support/">Support</a><a href="/safety/">Child safety</a><a href="/guidelines/">Guidelines</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>Join your group</h1>
+<p class="lede">Your youth group is on dscpl.s. Open the app to join them.</p>
+<div id="has" hidden>
+<p id="show" hidden>Your group code<br><span class="codebox" id="code"></span></p>
+<p><a class="badge" id="open" href="/">Open dscpl.s</a></p>
+</div>
+<p class="note" id="none">Scan the QR code your youth leader is showing, or ask them for your group code.</p>
+<h2>Don't have the app yet?</h2>
+<p>dscpl.s is coming soon to the App Store. Once you have it, create your account and type your group code, or scan the QR code again.</p>
+<p>Students 13 to 17 need a parent or guardian to agree before posting and messaging turn on. Read about <a href="/safety/">child safety</a> and <a href="/privacy/">privacy</a>.</p>
+<script>
+(function () {
+  function read() {
+    var code = location.hash.slice(1), ok = /^[A-Za-z0-9]{4,16}$/.test(code);
+    document.getElementById('has').hidden = !ok;
+    document.getElementById('none').hidden = ok;
+    if (!ok) return;
+    document.getElementById('open').href = 'dscpls://join/' + code;
+    if ('join' === 'join') {
+      document.getElementById('code').textContent = code.toUpperCase();
+      document.getElementById('show').hidden = false;
+    }
+  }
+  addEventListener('hashchange', read);
+  read();
+})();
+</script>
+
+</div></main>
+<footer><div class="wrap"><div class="links"><a href="/support/">Support</a><a href="/safety/">Child safety</a><a href="/guidelines/">Guidelines</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete your account</a></div>
+<p>dscpl.s is run by 1T412NETWORK LLC, PO Box 184, Freeport, FL 32439. <a href="mailto:hello@dscpl.social">hello@dscpl.social</a></p>
+<p>&copy; 2026 1T412NETWORK LLC. dscpl.s is a trademark of 1T412NETWORK LLC.</p></div></footer>
+</body>
+</html>
