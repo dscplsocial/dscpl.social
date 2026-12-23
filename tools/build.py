@@ -42,6 +42,8 @@ th{background:var(--ice);color:var(--navy)}
 .card h3{margin:0 0 6px}
 .card p{margin:0;font-size:15px}
 .badge{display:inline-block;background:var(--navy);color:var(--ice);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;margin-top:8px}
+.codebox{font:600 34px/1.2 var(--sans);letter-spacing:.12em;color:var(--navy);background:var(--ice);border-radius:14px;padding:18px 22px;margin:8px 0 20px;display:inline-block;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+[hidden]{display:none!important}
 footer{border-top:1px solid rgba(20,33,49,.12);padding:28px 0 48px;font-size:14px;color:var(--mute)}
 footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 footer a{color:var(--mute)}
@@ -50,7 +52,7 @@ footer a{color:var(--mute)}
 NAV = [("/", "Home"), ("/support/", "Support"), ("/safety/", "Child safety"), ("/guidelines/", "Guidelines"), ("/privacy/", "Privacy"), ("/terms/", "Terms")]
 FOOT = NAV[1:] + [("/delete-account/", "Delete your account")]
 
-def page(path, title, desc, body):
+def page(path, title, desc, body, head=""):
     cur = path
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h,t in NAV[1:])
     foot = ''.join(f'<a href="{h}">{t}</a>' for h,t in FOOT)
@@ -68,7 +70,7 @@ def page(path, title, desc, body):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://dscpl.social/img/icon-512.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">{head}
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">dscpl.s</a><nav class="main" aria-label="Main">{nav}</nav></div></header>
@@ -130,7 +132,7 @@ page("/safety/", "Child safety", "How dscpl.s keeps students safe, and how to re
 """ + CRISIS + """
 <h2>How students are protected</h2>
 <ul>
-<li>No one under 13 can create an account. Students join only with a youth group code from their church, and a parent or guardian must agree before posting and messaging turn on.</li>
+<li>No one under 13 can create an account. Students join only with a youth group code from their church, a leader lets each person into the group, and a parent or guardian must agree before posting and messaging turn on.</li>
 <li>dscpl.s doesn't allow private messages between adults and students. Adults may never ask a student to move a conversation to texting, social media or another app.</li>
 <li>In youth-group spaces, adults post announcements only.</li>
 <li>Every adult we approve as a mentor, leader or moderator passes identity and background checks and signs our Mentor and Leader Agreement first.</li>
@@ -160,7 +162,7 @@ page("/support/", "Support", "Get help with dscpl.s.", """
 <h3>How do I sign in?</h3>
 <p>Enter your email in the app and we'll send you a 6-digit code. No password needed. If the code doesn't arrive, check your spam folder or wait a minute and ask for a new one.</p>
 <h3>How does a student join?</h3>
-<p>Students 13 to 17 join with a youth group code from their church. We then email their parent or guardian, and posting and messaging stay off until the parent or guardian agrees.</p>
+<p>Students 13 to 17 join with a youth group code from their church, and a leader there lets them into the group. We then email their parent or guardian, and posting and messaging stay off until the parent or guardian agrees.</p>
 <h3>Is dscpl.s free?</h3>
 <p>Yes. There are no ads and nothing to buy.</p>
 <h3>How do I delete my account?</h3>
@@ -187,6 +189,45 @@ page("/delete-account/", "Delete your account", "How to delete your dscpl.s acco
 </ul>
 <p>Details are in our <a href="/privacy/">Privacy Policy</a>.</p>
 """)
+
+# The pages the app's QR codes open. The code sits after the #, so it never reaches the server.
+NOINDEX = '\n<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">'
+
+def scan_page(path, title, desc, intro, kind, steps):
+    page(path, title, desc, f"""
+<h1>{title}</h1>
+<p class="lede">{intro}</p>
+<div id="has" hidden>
+<p id="show" hidden>Your group code<br><span class="codebox" id="code"></span></p>
+<p><a class="badge" id="open" href="/">Open dscpl.s</a></p>
+</div>
+<p class="note" id="none">Scan the QR code your youth leader is showing, or ask them for your group code.</p>
+<h2>Don't have the app yet?</h2>
+{steps}
+<p>Students 13 to 17 need a parent or guardian to agree before posting and messaging turn on. Read about <a href="/safety/">child safety</a> and <a href="/privacy/">privacy</a>.</p>
+<script>
+(function () {{
+  function read() {{
+    var code = location.hash.slice(1), ok = /^[A-Za-z0-9]{{4,16}}$/.test(code);
+    document.getElementById('has').hidden = !ok;
+    document.getElementById('none').hidden = ok;
+    if (!ok) return;
+    document.getElementById('open').href = 'dscpls://{kind}/' + code;
+    if ('{kind}' === 'join') {{
+      document.getElementById('code').textContent = code.toUpperCase();
+      document.getElementById('show').hidden = false;
+    }}
+  }}
+  addEventListener('hashchange', read);
+  read();
+}})();
+</script>
+""", NOINDEX)
+
+scan_page("/join/", "Join your group", "Join your youth group on dscpl.s.", "Your youth group is on dscpl.s. Open the app to join them.", "join",
+    "<p>dscpl.s is coming soon to the App Store. Once you have it, create your account and type your group code, or scan the QR code again. A leader lets each person into the group.</p>")
+scan_page("/here/", "Check in", "Check in with your youth group on dscpl.s.", "Open the app to let your group know you're here.", "here",
+    "<p>dscpl.s is coming soon to the App Store. Ask your leader how to get set up.</p>")
 
 # 404
 page("/404-tmp/", "Page not found", "Page not found.", '<h1>Page not found</h1><p>That page isn\'t here. <a href="/">Go to the home page</a>.</p>')

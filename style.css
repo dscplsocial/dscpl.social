@@ -38,6 +38,8 @@ th{background:var(--ice);color:var(--navy)}
 .card h3{margin:0 0 6px}
 .card p{margin:0;font-size:15px}
 .badge{display:inline-block;background:var(--navy);color:var(--ice);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;margin-top:8px}
+.codebox{font:600 34px/1.2 var(--sans);letter-spacing:.12em;color:var(--navy);background:var(--ice);border-radius:14px;padding:18px 22px;margin:8px 0 20px;display:inline-block;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+[hidden]{display:none!important}
 footer{border-top:1px solid rgba(20,33,49,.12);padding:28px 0 48px;font-size:14px;color:var(--mute)}
 footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 footer a{color:var(--mute)}
