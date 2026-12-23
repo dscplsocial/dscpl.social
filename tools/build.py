@@ -132,7 +132,7 @@ page("/safety/", "Child safety", "How dscpl.s keeps students safe, and how to re
 """ + CRISIS + """
 <h2>How students are protected</h2>
 <ul>
-<li>No one under 13 can create an account. Students join only with a youth group code from their church, and a parent or guardian must agree before posting and messaging turn on.</li>
+<li>No one under 13 can create an account. Students join only with a youth group code from their church, a leader lets each person into the group, and a parent or guardian must agree before posting and messaging turn on.</li>
 <li>dscpl.s doesn't allow private messages between adults and students. Adults may never ask a student to move a conversation to texting, social media or another app.</li>
 <li>In youth-group spaces, adults post announcements only.</li>
 <li>Every adult we approve as a mentor, leader or moderator passes identity and background checks and signs our Mentor and Leader Agreement first.</li>
@@ -162,7 +162,7 @@ page("/support/", "Support", "Get help with dscpl.s.", """
 <h3>How do I sign in?</h3>
 <p>Enter your email in the app and we'll send you a 6-digit code. No password needed. If the code doesn't arrive, check your spam folder or wait a minute and ask for a new one.</p>
 <h3>How does a student join?</h3>
-<p>Students 13 to 17 join with a youth group code from their church. We then email their parent or guardian, and posting and messaging stay off until the parent or guardian agrees.</p>
+<p>Students 13 to 17 join with a youth group code from their church, and a leader there lets them into the group. We then email their parent or guardian, and posting and messaging stay off until the parent or guardian agrees.</p>
 <h3>Is dscpl.s free?</h3>
 <p>Yes. There are no ads and nothing to buy.</p>
 <h3>How do I delete my account?</h3>
@@ -225,7 +225,7 @@ def scan_page(path, title, desc, intro, kind, steps):
 """, NOINDEX)
 
 scan_page("/join/", "Join your group", "Join your youth group on dscpl.s.", "Your youth group is on dscpl.s. Open the app to join them.", "join",
-    "<p>dscpl.s is coming soon to the App Store. Once you have it, create your account and type your group code, or scan the QR code again.</p>")
+    "<p>dscpl.s is coming soon to the App Store. Once you have it, create your account and type your group code, or scan the QR code again. A leader lets each person into the group.</p>")
 scan_page("/here/", "Check in", "Check in with your youth group on dscpl.s.", "Open the app to let your group know you're here.", "here",
     "<p>dscpl.s is coming soon to the App Store. Ask your leader how to get set up.</p>")
 
