@@ -113,7 +113,7 @@ page("/", "dscpl.s", "A free discipleship app where every generation can track t
 <img src="/img/icon-512.png" alt="dscpl.s app icon" width="260" height="260">
 </section>
 <div class="cards">
-<div class="card"><h3>Know your gifts</h3><p>Take the spiritual gifts test and watch your results grow over the months.</p></div>
+<div class="card"><h3>5 Key Understandings</h3><p>Rate yourself on Love, Example, Hope, Youth and Faith, and watch your results change over the months.</p></div>
 <div class="card"><h3>Grow every day</h3><p>Short daily lessons on Word, Worship, Prayer, Fasting, Community, Holy Spirit and the Armor of God.</p></div>
 <div class="card"><h3>Sharpen each other</h3><p>Firestarters and verse posts with your youth group, with every post reviewed first.</p></div>
 <div class="card"><h3>Safe for students</h3><p>Students join with a church code and a parent's consent. No private messages between adults and students.</p></div>
