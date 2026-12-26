@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report an intimate image · dscpl.s</title>
+<meta name="description" content="Ask dscpl.s to remove a private or intimate image shared without consent.">
+<meta name="theme-color" content="#DAE3E9">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:title" content="Report an intimate image · dscpl.s">
+<meta property="og:description" content="Ask dscpl.s to remove a private or intimate image shared without consent.">
+<meta property="og:image" content="https://dscpl.social/img/icon-512.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">dscpl.s</a><nav class="main" aria-label="Main"><a href="/support/">Support</a><a href="/safety/">Child safety</a><a href="/guidelines/">Guidelines</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>Report an intimate image shared without consent</h1>
+<p class="lede">If a private or intimate image or video of you, real or AI-made, was shared on dscpl.s without your consent, we will remove it. You don't need a dscpl.s account to ask.</p>
+<div class="crisis"><p><strong>In danger now?</strong> Call 911.</p></div>
+<h2>How to ask</h2>
+<p>Fill out the form below, which opens an email to <a href="mailto:safety@dscpl.social">safety@dscpl.social</a>, or write to that address yourself. Tell us where the image is, sign your request, and say that it was shared without your consent. If you're asking for someone else, tell us you're authorized to act for them. You can also report it in the app from the post or message.</p>
+<p class="note">Never send us the image itself. A link, username, Firestarter name or description is enough for us to find it.</p>
+<h2>What happens next</h2>
+<p>We'll send you a request number, remove the image and any copies we find within 48 hours of a valid request, and tell you what we did.</p>
+<p><strong>If the image shows anyone under 18,</strong> we also report it to the National Center for Missing &amp; Exploited Children, as federal law requires. You can also use NCMEC's free Take It Down service at <a href="https://takeitdown.ncmec.org/">takeitdown.ncmec.org</a>.</p>
+<h2>Request form</h2>
+<form id="td" class="form">
+<label>Your name (required)<input name="name" required autocomplete="name"></label>
+<label>Your email or phone, so we can reply (required)<input name="contact" required></label>
+<fieldset><legend>Are you the person shown, or acting for them?</legend>
+<label class="inline"><input type="radio" name="who" value="I am the person shown" checked> I'm the person shown</label>
+<label class="inline"><input type="radio" name="who" value="I am authorized to act for the person shown"> I'm authorized to act for them</label></fieldset>
+<label>Where is it? A link, username, Firestarter name or description that lets us find it (required)<textarea name="where" rows="3" required></textarea></label>
+<label class="inline"><input type="checkbox" name="faith" required> I believe in good faith that this image or video was published without the consent of the person shown. (required)</label>
+<label>Signature: type your full name as your electronic signature (required)<input name="sig" required></label>
+<label>Anything else we should know (optional)<textarea name="more" rows="3"></textarea></label>
+<button class="badge" type="submit">Open the email to send</button>
+</form>
+<p>Nothing you type here is saved on this website. The button opens an email in your own mail app for you to send.</p>
+<script>
+document.getElementById('td').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, v = function (n) { return (f.elements[n].value || '').trim(); };
+  var who = f.querySelector('input[name=who]:checked').value;
+  var body = 'Name: ' + v('name') + '\nContact: ' + v('contact') + '\n' + who +
+    '\nWhere it is: ' + v('where') +
+    '\n\nI believe in good faith that this image or video was published without the consent of the person shown.' +
+    '\nSignature: ' + v('sig') + '\n\nAnything else: ' + v('more');
+  location.href = 'mailto:safety@dscpl.social?subject=' + encodeURIComponent('Intimate image removal request') +
+    '&body=' + encodeURIComponent(body);
+});
+</script>
+
+</div></main>
+<footer><div class="wrap"><div class="links"><a href="/support/">Support</a><a href="/safety/">Child safety</a><a href="/guidelines/">Guidelines</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete your account</a></div>
+<p>dscpl.s is run by 1T412NETWORK LLC, PO Box 184, Freeport, FL 32439. <a href="mailto:hello@dscpl.social">hello@dscpl.social</a></p>
+<p>&copy; 2026 1T412NETWORK LLC. dscpl.s is a trademark of 1T412NETWORK LLC.</p></div></footer>
+</body>
+</html>
