@@ -43,3 +43,9 @@ th{background:var(--ice);color:var(--navy)}
 footer{border-top:1px solid rgba(20,33,49,.12);padding:28px 0 48px;font-size:14px;color:var(--mute)}
 footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
 footer a{color:var(--mute)}
+.form label{display:block;margin:0 0 16px;font-size:15px;font-weight:600}
+.form input:not([type=radio]):not([type=checkbox]),.form textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--sand);border-radius:8px;font:inherit;font-weight:400;background:#fff}
+.form fieldset{border:0;padding:0;margin:0 0 16px}
+.form legend{font-size:15px;font-weight:600;margin-bottom:6px}
+.form label.inline{font-weight:400;display:flex;gap:10px;align-items:flex-start}
+.form button{border:0;cursor:pointer;font:inherit;font-weight:600}
